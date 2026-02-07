@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>Zotero 知识库</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem; }
+    th { background: #f5f5f5; text-align: left; }
+    form { display: grid; gap: 0.75rem; max-width: 720px; }
+    label { display: block; font-weight: 600; }
+    input { width: 100%; padding: 0.4rem; }
+    button { padding: 0.6rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Zotero 知识库</h1>
+  <p>填写本地 Zotero SQLite 路径与 LLM API 配置，导入文献并自动抽取结构化信息。</p>
+
+  <form method="post" action="/ingest">
+    <div>
+      <label for="zotero_db_path">Zotero 数据库路径</label>
+      <input id="zotero_db_path" name="zotero_db_path" required value="{{ default_zotero_path }}">
+    </div>
+    <div>
+      <label for="kb_db_path">知识库 SQLite 路径</label>
+      <input id="kb_db_path" name="kb_db_path" required value="{{ default_kb_path }}">
+    </div>
+    <div>
+      <label for="api_base">LLM API Base (可选)</label>
+      <input id="api_base" name="api_base" placeholder="https://api.openai.com">
+    </div>
+    <div>
+      <label for="api_key">LLM API Key (可选)</label>
+      <input id="api_key" name="api_key" type="password" placeholder="sk-...">
+    </div>
+    <div>
+      <label for="model">模型名 (可选)</label>
+      <input id="model" name="model" placeholder="gpt-4o-mini">
+    </div>
+    <button type="submit">开始导入</button>
+  </form>
+
+  <h2>已导入文献</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>标题</th>
+        <th>作者</th>
+        <th>期刊/出版商</th>
+        <th>详情</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for paper in papers %}
+      <tr>
+        <td>{{ paper['title'] }}</td>
+        <td>{{ paper['authors'] or '' }}</td>
+        <td>{{ paper['venue'] or '' }}</td>
+        <td><a href="/paper/{{ paper['id'] }}">查看</a></td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">暂无数据</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

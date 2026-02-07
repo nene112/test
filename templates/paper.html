@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>{{ paper['title'] if paper else '文献详情' }}</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    .section { margin-bottom: 1.5rem; }
+    .label { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a href="/">← 返回</a>
+
+  {% if paper %}
+    <h1>{{ paper['title'] }}</h1>
+    <div class="section">
+      <div class="label">作者</div>
+      <div>{{ paper['authors'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">期刊/出版商</div>
+      <div>{{ paper['venue'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">摘要</div>
+      <div>{{ paper['abstract'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">研究问题</div>
+      <div>{{ paper['research_question'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">方法</div>
+      <div>{{ paper['methods'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">结果</div>
+      <div>{{ paper['results'] or '' }}</div>
+    </div>
+    <div class="section">
+      <div class="label">结论</div>
+      <div>{{ paper['conclusion'] or '' }}</div>
+    </div>
+  {% else %}
+    <p>未找到该文献。</p>
+  {% endif %}
+</body>
+</html>
